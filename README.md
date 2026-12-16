@@ -165,6 +165,6 @@ This project is actively maintained and part of a cybersecurity learning and dem
 For questions, feature requests, or bug reports, please:
 
 1. Open an issue in the GitHub repository
-2. Contact the maintainer at [breyefokalagloire@gmail.com](mailto:breyefokalagloire@gmail.com)
+2. Contact the maintainer at [hello@breyefoka.dev](mailto:hello@breyefoka.dev)
 
 Project Repository: [Security Port Scanner on GitHub](https://github.com/BreyeFoka/securescanner)

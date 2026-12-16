@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Advanced Security Port Scanner and Vulnerability Assessment Tool"
 readme = "README.md"
 authors = [
-    { name = "Breye Foka", email = "breyefokalagloire@gmail.com" }
+    { name = "Breye Foka", email = "hello@breyefoka.dev" }
 ]
 license = { file = "LICENSE" }
 classifiers = [

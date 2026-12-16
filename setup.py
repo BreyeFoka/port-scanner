@@ -8,7 +8,7 @@ setup(
     name="securescanner",
     version=__version__,
     author="Breye Foka",
-    author_email="breyefokalagloire@gmail.com",
+    author_email="hello@breyefoka.dev",
     description="Advanced Security Port Scanner and Vulnerability Assessment Tool",
     long_description=long_description,
     long_description_content_type="text/markdown",

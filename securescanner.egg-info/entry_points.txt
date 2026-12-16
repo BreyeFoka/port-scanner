@@ -1,2 +1,0 @@
-[console_scripts]
-securescanner = securescanner.cli:main
