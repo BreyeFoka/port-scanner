@@ -1,18 +1,17 @@
-# Security Port Scanner
+# Port scanner
 
-A comprehensive security assessment tool built in Python that performs advanced port scanning, service detection, and vulnerability analysis. This tool is designed to demonstrate professional-grade security testing capabilities while maintaining ethical usage standards.
+A multi-threaded TCP port scanner in Python, packaged as `securescanner`. It finds open ports on a host, reads the banner each service sends back, flags ports that are often exposed by mistake, and writes the results to JSON and CSV.
 
-## Features
+I wrote it to learn how scanners work. Only scan machines you own or have permission to test.
 
-- High-performance multi-threaded port scanning
-- Advanced service detection and banner grabbing
-- Operating system fingerprinting
-- Built-in vulnerability database and checking
-- Stealth mode for careful enumeration
-- Professional security reporting (JSON and CSV formats)
-- Detailed logging system for audit trails
-- Configurable rate limiting for stealth operations
-- Cross-platform compatibility (Windows, Linux, macOS)
+## What it does
+
+- Scans a port range with a thread pool (50 threads by default)
+- Grabs service banners, including over TLS
+- Guesses the operating system from the web server's reply on port 80. It looks for words like "Windows" or "Apache" in the reply, so it is a rough guess, not real fingerprinting
+- Matches open ports against a short built-in list of known risks, such as Telnet on 23, anonymous FTP on 21 or BlueKeep (CVE-2019-0708) on 3389. It lists what to check, it doesn't test for it
+- A `--stealth` option that waits between connections, so the scan is slower and less noisy
+- Reports as JSON and CSV, plus a log file
 
 ## Installation
 
@@ -32,7 +31,7 @@ pip install .
 
 ## Usage
 
-### Command Line Interface
+### Command line interface
 
 The tool provides an intuitive command-line interface for security testing operations.
 
@@ -73,7 +72,7 @@ scanner.rate_limit = 0.5  # 500ms between connection attempts
 scanner.scan(start_port=1, end_port=1024, num_threads=50)
 ```
 
-## Output Files
+## Output files
 
 The scanner generates three types of output files:
 
@@ -81,7 +80,7 @@ The scanner generates three types of output files:
 2. `security_report.json`: Comprehensive JSON report
 3. `security_report.csv`: Spreadsheet-friendly report
 
-### Sample JSON Report
+### Sample JSON report
 
 ```json
 {
@@ -105,7 +104,7 @@ The scanner generates three types of output files:
 }
 ```
 
-## Security Considerations
+## Security considerations
 
 This tool should only be used for authorized security testing. Unauthorized port scanning may be illegal in some jurisdictions. Always ensure you have permission to scan the target system.
 
@@ -129,42 +128,6 @@ pip install -e .
 python -m pytest tests/
 ```
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## Version History
-
-- 0.1.0
-  - Initial release with core functionality
-  - Multi-threaded port scanning implementation
-  - Vulnerability assessment system
-  - Professional reporting system
-
-## Project Status
-
-This project is actively maintained and part of a cybersecurity learning and demonstration portfolio. It showcases:
-
-- Network security testing methodologies
-- Multi-threaded application development
-- Security report generation
-- Professional-grade Python package development
-
-## Contact & Support
-
-For questions, feature requests, or bug reports, please:
-
-1. Open an issue in the GitHub repository
-2. Contact the maintainer at [hello@breyefoka.dev](mailto:hello@breyefoka.dev)
-
-Project Repository: [Security Port Scanner on GitHub](https://github.com/BreyeFoka/securescanner)
+MIT. See `LICENSE`.
