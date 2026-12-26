@@ -19,24 +19,21 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Security",
     "Topic :: System :: Networking :: Monitoring",
 ]
 keywords = ["security", "port scanner", "network", "vulnerability", "assessment"]
-dependencies = [
-    "ipaddress>=1.0.23",
-]
-requires-python = ">=3.7"
+dependencies = []
+requires-python = ">=3.10"
 
 [project.urls]
-Homepage = "https://github.com/BreyeFoka/securescanner"
-Repository = "https://github.com/BreyeFoka/securescanner"
-Issues = "https://github.com/BreyeFoka/securescanner/issues"
+Homepage = "https://github.com/BreyeFoka/port-scanner"
+Repository = "https://github.com/BreyeFoka/port-scanner"
+Issues = "https://github.com/BreyeFoka/port-scanner/issues"
 
 [project.scripts]
 securescanner = "securescanner.cli:main"

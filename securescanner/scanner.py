@@ -10,7 +10,7 @@ It includes port scanning, service detection, vulnerability assessment, and repo
 import socket
 import sys
 import threading
-from queue import Queue
+from queue import Empty, Queue
 import time
 from datetime import datetime
 import ipaddress
@@ -22,15 +22,8 @@ from typing import Dict, List, Tuple, Optional
 import csv
 from pathlib import Path
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('security_scan.log'),
-        logging.StreamHandler()
-    ]
-)
+# Logging is configured by the CLI. Importing the package has no side effects.
+logger = logging.getLogger(__name__)
 
 class SecurityScanner:
     """
@@ -202,12 +195,12 @@ class SecurityScanner:
                     }
                     
                     self.open_ports.append((port, service_name, port_info))
-                    logging.info(f"Found open port {port} ({service_name})")
+                    logger.info(f"Found open port {port} ({service_name})")
                     
         except socket.error as e:
-            logging.error(f"Error scanning port {port}: {str(e)}")
+            logger.error(f"Error scanning port {port}: {str(e)}")
         except Exception as e:
-            logging.error(f"Unexpected error scanning port {port}: {str(e)}")
+            logger.error(f"Unexpected error scanning port {port}: {str(e)}")
 
     def scan(self, start_port: int = 1, end_port: int = 1024, num_threads: int = 50) -> None:
         """
@@ -218,11 +211,11 @@ class SecurityScanner:
             end_port: Last port to scan
             num_threads: Number of concurrent scanning threads
         """
-        logging.info(f"Starting security scan on {self.target}")
-        logging.info(f"Time started: {self.scan_time.strftime('%Y-%m-%d %H:%M:%S')}")
+        logger.info(f"Starting security scan on {self.target}")
+        logger.info(f"Time started: {self.scan_time.strftime('%Y-%m-%d %H:%M:%S')}")
         
         self.os_info = self.detect_os()
-        logging.info(f"Detected OS: {self.os_info}")
+        logger.info(f"Detected OS: {self.os_info}")
 
         queue: Queue = Queue()
         threads = []
@@ -234,8 +227,11 @@ class SecurityScanner:
             queue.put(port)
 
         def worker():
-            while not queue.empty():
-                port = queue.get()
+            while True:
+                try:
+                    port = queue.get_nowait()
+                except Empty:
+                    return
                 self.scan_port(port)
                 queue.task_done()
                 remaining = queue.qsize()
@@ -308,4 +304,4 @@ class SecurityScanner:
                     '; '.join(info['vulnerabilities'])
                 ])
                 
-        logging.info(f"Security reports generated:\n- {json_path}\n- {csv_path}")
+        logger.info(f"Security reports generated:\n- {json_path}\n- {csv_path}")

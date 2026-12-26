@@ -4,6 +4,7 @@
 import argparse
 import sys
 import logging
+from pathlib import Path
 from .scanner import SecurityScanner
 from .version import __version__
 
@@ -24,10 +25,15 @@ def main():
     
     args = parser.parse_args()
 
-    # Configure logging
+    # Log to the terminal and to security_scan.log in the output directory
     log_level = logging.DEBUG if args.debug else logging.INFO
-    logging.basicConfig(level=log_level,
-                       format='%(asctime)s - %(levelname)s - %(message)s')
+    output_dir = Path(args.output_dir) if args.output_dir else Path.cwd()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        level=log_level,
+        format='%(asctime)s - %(levelname)s - %(message)s',
+        handlers=[logging.FileHandler(output_dir / 'security_scan.log'), logging.StreamHandler()],
+    )
 
     try:
         scanner = SecurityScanner(args.target, args.output_dir)
