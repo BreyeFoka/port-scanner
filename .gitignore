@@ -1,2 +1,9 @@
-dist/*.egg-info/
 __pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+security_scan.log
+security_report.json
+security_report.csv

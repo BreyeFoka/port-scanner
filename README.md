@@ -76,7 +76,7 @@ scanner.scan(start_port=1, end_port=1024, num_threads=50)
 
 The scanner generates three types of output files:
 
-1. `security_scan.log`: Detailed scan logs
+1. `security_scan.log`: Detailed scan logs (in the output directory)
 2. `security_report.json`: Comprehensive JSON report
 3. `security_report.csv`: Spreadsheet-friendly report
 
